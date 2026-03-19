@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Q Refrigeration Ltd. — Heat Pump & HVAC Specialists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --navy:    #15110d;
+    --slate:   #1e1812;
+    --mid:     #2b2118;
+    --ice:     #c8a96e;
+    --ice2:    #ddc18a;
+    --amber:   #e0732a;
+    --white:   #f5ede0;
+    --muted:   #a08870;
+    --glass:   rgba(255,240,220,0.05);
+    --border:  rgba(200,169,110,0.2);
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+ 
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(21,17,13,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--ice);
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ice); }
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--ice); color: var(--navy);
+    border: none; padding: 0.55rem 1.4rem; cursor: pointer;
+    font-weight: 700; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--ice2); transform: translateY(-1px); }
+ 
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=80');
+    background-size: cover; background-position: center 30%;
+    transform: scale(1.05);
+    animation: slowzoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes slowzoom {
+    from { transform: scale(1.05) translateY(0); }
+    to   { transform: scale(1.12) translateY(-2%); }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(21,17,13,0.2) 0%,
+      rgba(21,17,13,0.35) 40%,
+      rgba(21,17,13,0.88) 75%,
+      var(--navy) 100%
+    );
+  }
+  .hero-overlay-ice {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 30%, rgba(200,169,110,0.07) 0%, transparent 65%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 100px 3rem 5rem;
+    max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ice); margin-bottom: 1.2rem;
+    border: 1px solid var(--border); padding: 0.35rem 0.85rem;
+    background: rgba(125,211,240,0.06);
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ice);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.7); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    animation: fadein 1s ease both;
+  }
+  .hero-title .accent { color: var(--ice); }
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 4.2rem);
+    letter-spacing: 0.06em;
+    color: var(--amber);
+    margin-bottom: 1.6rem;
+    animation: fadein 1s 0.15s ease both;
+  }
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+    color: rgba(245,237,224,0.72); max-width: 500px;
+    margin-bottom: 2rem;
+    animation: fadein 1s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    animation: fadein 1s 0.45s ease both;
+  }
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700;
+    background: var(--ice); color: var(--navy);
+    border: none; padding: 0.85rem 2.2rem; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--ice2); transform: translateY(-2px); }
+  .btn-outline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(240,244,248,0.35);
+    padding: 0.85rem 2.2rem; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--ice); color: var(--ice); }
+ 
+  /* hero stats bar */
+  .hero-stats {
+    position: absolute; bottom: 0; right: 0; z-index: 3;
+    display: flex;
+  }
+  .stat-card {
+    padding: 1.4rem 2rem;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-left: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--ice); line-height: 1;
+  }
+  .stat-card .lbl {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.3rem;
+  }
+ 
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ice); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: 0.03em; line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+  .section-title .ice { color: var(--ice); }
+  .section-title .amber { color: var(--amber); }
+ 
+  /* ── ABOUT ── */
+  .about {
+    background: var(--slate);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    display: block;
+  }
+  .about-img-accent {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 55%; aspect-ratio: 1;
+    background-image: url('https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?w=600&q=80');
+    background-size: cover; background-position: center;
+    border: 4px solid var(--slate);
+  }
+  .about-body { font-weight: 300; line-height: 1.8; color: rgba(245,237,224,0.72); font-size: 1.05rem; }
+  .about-body p + p { margin-top: 1.2rem; }
+  .about-detail-row {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .about-detail { flex: 1; }
+  .about-detail .icon {
+    font-size: 1.6rem; margin-bottom: 0.5rem;
+  }
+  .about-detail h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 0.25rem;
+  }
+  .about-detail p {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.5;
+  }
+ 
+  /* ── SERVICES ── */
+  .services { background: var(--navy); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .service-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 2.2rem 2rem;
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--ice), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover {
+    border-color: var(--ice);
+    background: rgba(125,211,240,0.04);
+    transform: translateY(-4px);
+  }
+  .service-icon { font-size: 2.4rem; margin-bottom: 1.2rem; }
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.65rem; letter-spacing: 0.04em;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .service-card p { font-size: 0.92rem; font-weight: 300; color: var(--muted); line-height: 1.65; }
+ 
+  /* ── MOUNTAIN BREAK ── */
+  .mountain-break {
+    position: relative; height: 480px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mb-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800&q=80');
+    background-size: cover; background-position: center 60%;
+    filter: saturate(0.7) brightness(0.55);
+  }
+  .mb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, var(--navy) 0%, transparent 25%, transparent 75%, var(--navy) 100%);
+  }
+  .mb-content {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 650px; padding: 0 2rem;
+  }
+  .mb-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    letter-spacing: 0.05em; line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .mb-content p {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(245,237,224,0.72); line-height: 1.7;
+  }
+  .mb-content .ice-line {
+    width: 60px; height: 3px; background: var(--ice);
+    margin: 1.5rem auto;
+  }
+ 
+  /* ── REVIEWS ── */
+  .reviews { background: var(--slate); }
+  .reviews-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .rating-summary {
+    display: flex; align-items: center; gap: 2rem;
+    background: var(--glass); border: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+  }
+  .big-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem; line-height: 1; color: var(--amber);
+  }
+  .rating-right .stars { color: var(--amber); font-size: 1.4rem; letter-spacing: 2px; }
+  .rating-right p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.3rem;
+  }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .review-card:hover {
+    border-color: rgba(125,211,240,0.35);
+    background: rgba(125,211,240,0.03);
+  }
+  .review-quote {
+    position: absolute; top: 1rem; right: 1.5rem;
+    font-size: 5rem; line-height: 1; font-family: Georgia, serif;
+    color: rgba(125,211,240,0.1); pointer-events: none;
+    user-select: none;
+  }
+  .review-stars { color: var(--amber); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text {
+    font-size: 0.95rem; font-weight: 300; line-height: 1.75;
+    color: rgba(245,237,224,0.80);
+    position: relative; z-index: 1;
+    margin-bottom: 1.5rem;
+  }
+  .reviewer {
+    display: flex; align-items: center; gap: 0.75rem;
+    border-top: 1px solid var(--border); padding-top: 1rem;
+  }
+  .reviewer-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--mid);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.05rem; color: var(--ice);
+    flex-shrink: 0;
+  }
+  .reviewer-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .reviewer-meta {
+    font-size: 0.78rem; color: var(--muted);
+  }
+ 
+  /* Bar chart */
+  .review-bars { margin-left: auto; }
+  .bar-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.35rem; }
+  .bar-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; color: var(--muted); width: 10px; text-align: right;
+  }
+  .bar-track { width: 100px; height: 6px; background: var(--mid); position: relative; }
+  .bar-fill { height: 100%; background: var(--amber); }
+  .bar-count { font-size: 0.75rem; color: var(--muted); }
+ 
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--mid);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .contact-img {
+    position: relative; height: 420px; overflow: hidden;
+  }
+  .contact-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.75) brightness(0.8);
+  }
+  .contact-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(29,46,74,0.7) 0%, transparent 60%);
+  }
+  .contact-info p {
+    font-weight: 300; line-height: 1.8; color: rgba(245,237,224,0.68); margin-bottom: 2rem;
+  }
+  .contact-row {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; background: var(--glass);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-detail h5 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.15rem;
+  }
+  .contact-detail a,
+  .contact-detail span {
+    font-size: 1rem; font-weight: 500; color: var(--ice);
+    text-decoration: none;
+  }
+  .contact-detail a:hover { text-decoration: underline; }
+ 
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 3rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 0.08em; color: var(--ice);
+  }
+  footer .logo span { color: var(--amber); }
+  footer p {
+    font-size: 0.82rem; color: var(--muted); font-weight: 300;
+  }
+  footer .footer-links { display: flex; gap: 1.5rem; }
+  footer .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  footer .footer-links a:hover { color: var(--ice); }
+ 
+  /* responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero-content { padding: 0 1.5rem 4rem; }
+    .hero-stats { position: relative; bottom: auto; right: auto; }
+    .about, .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; align-items: flex-start; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">On<span>Q</span> Refrigeration</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:2509130801" class="nav-cta">Call Now</a>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-ice"></div>
+ 
+  <div class="hero-content">
+    <div class="hero-badge">Open Now · Port Alberni, BC</div>
+    <h1 class="hero-title">On<span class="accent">Q</span><br>Refrigeration</h1>
+    <p class="hero-sub">Heat Pump &amp; HVAC Specialists</p>
+    <p class="hero-desc">
+      Expert climate control solutions for homes and businesses across Vancouver Island.
+      Trusted for honest work, lasting results, and service that puts you first.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:2509130801" class="btn-primary">📞 (250) 913-0801</a>
+      <a href="#reviews" class="btn-outline">See Our Reviews</a>
+    </div>
+  </div>
+ 
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">5.0</div>
+      <div class="lbl">Star Rating</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">12</div>
+      <div class="lbl">Reviews</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">100%</div>
+      <div class="lbl">5-Star Reviews</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap">
+    <img class="about-img"
+      src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=900&q=80"
+      alt="HVAC technician at work"
+    >
+    <div class="about-img-accent"></div>
+  </div>
+  <div>
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">Precision Work.<br><span class="ice">Honest Service.</span></h2>
+    <div class="about-body">
+      <p>
+        On Q Refrigeration Ltd. is a licensed HVAC contractor based on Vancouver Island,
+        specialising in heat pump installation, maintenance, and repair — as well as
+        gas fireplace servicing and full refrigeration work.
+      </p>
+      <p>
+        Owner and operator Quintyn brings the kind of attention to detail and
+        personal accountability that larger companies simply can't match. Every job
+        is done right, on time, and without the runaround.
+      </p>
+    </div>
+    <div class="about-detail-row">
+      <div class="about-detail">
+        <div class="icon">🪪</div>
+        <h4>Licensed &amp; Insured</h4>
+        <p>Fully certified HVAC contractor operating across Vancouver Island.</p>
+      </div>
+      <div class="about-detail">
+        <div class="icon">⚡</div>
+        <h4>Energy Savings</h4>
+        <p>Modern heat pumps can cut electricity bills by 25–45% per month.</p>
+      </div>
+      <div class="about-detail">
+        <div class="icon">🕐</div>
+        <h4>Fast Response</h4>
+        <p>Prompt callbacks and same-day service whenever possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Our <span class="ice">Services</span></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌡️</div>
+      <h3>Heat Pump Installation</h3>
+      <p>Supply and install energy-efficient heat pump systems sized perfectly for your space. Modern units that slash heating and cooling costs year-round.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Heat Pump Service &amp; Repair</h3>
+      <p>Troubleshooting, diagnostics, and repair of all major heat pump brands. We resolve problems others can't — often the same day you call.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔥</div>
+      <h3>Gas Fireplace Service</h3>
+      <p>Annual servicing, ignition repair, pilot assembly replacement, and full cleaning. Keep your fireplace safe, efficient, and ready for winter.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">❄️</div>
+      <h3>Refrigeration</h3>
+      <p>Commercial and residential refrigeration installation, maintenance, and emergency repair. Keeping your equipment running at peak performance.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💨</div>
+      <h3>Air Conditioning</h3>
+      <p>Stay cool through BC summers with properly installed and maintained air conditioning systems. New installs and full system tune-ups available.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Residential &amp; Commercial</h3>
+      <p>Whether it's a home, rental property, or small business, On Q delivers the same high standard of workmanship to every customer.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- MOUNTAIN BREAK -->
+<div class="mountain-break">
+  <div class="mb-bg"></div>
+  <div class="mb-overlay"></div>
+  <div class="mb-content">
+    <h2>Built for<br><span style="color:var(--ice)">Vancouver Island</span><br>Winters &amp; Summers</h2>
+    <div class="ice-line"></div>
+    <p>
+      We understand what the Pacific Northwest climate demands. From cold snaps
+      that test your heating to humid summers that push your cooling — On Q keeps
+      you comfortable all year long.
+    </p>
+  </div>
+</div>
+ 
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label">Customer Reviews</div>
+      <h2 class="section-title">What People<br><span class="amber">Are Saying</span></h2>
+    </div>
+    <div style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap;">
+      <div class="rating-summary">
+        <div class="big-score">5.0</div>
+        <div class="rating-right">
+          <div class="stars">★★★★★</div>
+          <p>12 Google Reviews</p>
+        </div>
+      </div>
+      <div class="review-bars">
+        <div class="bar-row"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-count">12</span></div>
+        <div class="bar-row"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-count">0</span></div>
+        <div class="bar-row"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-count">0</span></div>
+        <div class="bar-row"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-count">0</span></div>
+        <div class="bar-row"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-count">0</span></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="reviews-grid">
+ 
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        I highly recommend Quintyn for heat pump and fireplace service. He resolved a long-standing problem that others failed to solve, and has always performed the work thoroughly and professionally. He is friendly, honest, and always puts the customer first.
+      </p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">CC</div>
+        <div>
+          <div class="reviewer-name">Clara Cauduro</div>
+          <div class="reviewer-meta">2 weeks ago · Google Review</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        Very prompt returning call and arrived within hours to check out our heat pump. Had me up and running within hours. Great service!
+      </p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">BB</div>
+        <div>
+          <div class="reviewer-name">Barry Bakken</div>
+          <div class="reviewer-meta">2 weeks ago · Google Review</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        Always prompt service. The new heat pump he installed is saving between 25 to 45 percent each month on electricity. It is also quieter and space-saving in a narrow side yard. Heartily recommend.
+      </p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">RT</div>
+        <div>
+          <div class="reviewer-name">Rosemary Telford</div>
+          <div class="reviewer-meta">2 weeks ago · Google Review</div>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-img">
+    <img
+      src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80"
+      alt="Mountains at night — Vancouver Island"
+    >
+    <div class="contact-img-overlay"></div>
+  </div>
+  <div>
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Ready to<br><span class="ice">Book a Call?</span></h2>
+    <p class="contact-info">
+      We respond quickly and aim to be on-site the same day whenever possible.
+      Give us a call or send a message — no job too small.
+    </p>
+    <div class="contact-row">
+      <div class="contact-icon">📞</div>
+      <div class="contact-detail">
+        <h5>Phone</h5>
+        <a href="tel:2509130801">(250) 913-0801</a>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">📍</div>
+      <div class="contact-detail">
+        <h5>Service Area</h5>
+        <span>Vancouver Island, British Columbia</span>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">🕐</div>
+      <div class="contact-detail">
+        <h5>Hours</h5>
+        <span>Open · Closes 5:00 p.m.</span>
+      </div>
+    </div>
+    <br>
+    <a href="tel:2509130801" class="btn-primary" style="margin-top:0.5rem">Call (250) 913-0801</a>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="logo">On<span>Q</span> Refrigeration Ltd.</div>
+  <p>© 2025 On Q Refrigeration Ltd. · Vancouver Island, BC · All Rights Reserved</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+ 
+</body>
+</html>
